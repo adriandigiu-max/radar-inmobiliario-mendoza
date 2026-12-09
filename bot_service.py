@@ -216,12 +216,18 @@ async def daily_scheduler_loop():
         await asyncio.sleep(60)
 
 
+AUTO_SCHEDULER_ENABLED = False  # Desactivado (proyecto archivado)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Iniciar scheduler al encender la app
-    scheduler_task = asyncio.create_task(daily_scheduler_loop())
+    # Iniciar scheduler al encender la app solo si está habilitado
+    scheduler_task = None
+    if AUTO_SCHEDULER_ENABLED:
+        scheduler_task = asyncio.create_task(daily_scheduler_loop())
     yield
-    scheduler_task.cancel()
+    if scheduler_task:
+        scheduler_task.cancel()
 
 
 app = FastAPI(

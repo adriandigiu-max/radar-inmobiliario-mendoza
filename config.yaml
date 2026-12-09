@@ -93,7 +93,7 @@ notifications:
     app_url: "https://radar-inmobiliario-mendoza-jbkvczku2rebeudch5itlt.streamlit.app"
 
   whatsapp:
-    enabled: true
+    enabled: false      # Desactivado (proyecto archivado)
     min_score: 60       # Solo novedades con score igual o superior a 60
     phone_number_id: "1348232058375156"
     api_version: "v20.0"
